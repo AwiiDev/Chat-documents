@@ -2,12 +2,12 @@
 
 Recherche BM25 (écrite ici, sans dépendance) + un modèle de langage compatible OpenAI
 (Groq par défaut, ou un serveur local compatible). Sans clé IA, l'outil montre les passages trouvés.
+Outil gratuit, non revendable.
 
 Variables d'environnement :
   AWIIDEV_LLM_KEY    clé de l'API (ou GROQ_API_KEY)
   AWIIDEV_LLM_BASE   adresse de l'API (défaut : https://api.groq.com/openai/v1 ; local : http://127.0.0.1:PORT/v1)
   AWIIDEV_LLM_MODEL  modèle (défaut : openai/gpt-oss-120b, licence Apache 2.0)
-  AWIIDEV_EDITION    "complete" = pas de limite de démo
 """
 from __future__ import annotations
 
@@ -35,13 +35,12 @@ import pdfplumber  # noqa: E402
 
 import awiidev_kit as kit  # noqa: E402
 
-FULL = os.environ.get("AWIIDEV_EDITION", "").lower() == "complete"
+SOURCE_URL = "https://github.com/AwiiDev/awiidev-chat-documents"
 LLM_KEY = os.environ.get("AWIIDEV_LLM_KEY") or os.environ.get("GROQ_API_KEY", "")
 LLM_BASE = os.environ.get("AWIIDEV_LLM_BASE", "https://api.groq.com/openai/v1").rstrip("/")
 LLM_MODEL = os.environ.get("AWIIDEV_LLM_MODEL", "openai/gpt-oss-120b")
 LLM_ON = bool(LLM_KEY) or "127.0.0.1" in LLM_BASE or "localhost" in LLM_BASE
 
-DEMO = {"docs": 2, "pages": 40, "questions": 10}
 CHUNK, OVERLAP, TOP_K = 520, 90, 4
 
 i18n = gr.I18n(
@@ -286,9 +285,6 @@ def load(files, index: Index | None):
     index = Index()
     notes = []
     files = files or []
-    if not FULL and len(files) > DEMO["docs"]:
-        notes.append(f"Démo : les {DEMO['docs']} premiers documents seulement.")
-        files = files[: DEMO["docs"]]
     pages = 0
     for f in files:
         path = Path(f if isinstance(f, str) else f.name)
@@ -301,9 +297,6 @@ def load(files, index: Index | None):
         except Exception:
             notes.append(f"{path.name} : fichier illisible.")
             continue
-        if not FULL and pages + len(parts) > DEMO["pages"]:
-            parts = parts[: max(0, DEMO["pages"] - pages)]
-            notes.append(f"Démo : {DEMO['pages']} pages au total au maximum.")
         if not parts:
             notes.append(f"{path.name} : aucun texte lisible (document scanné ?).")
             continue
@@ -326,10 +319,6 @@ def answer(question, history, index: Index | None):
     history = history + [{"role": "user", "content": question}]
     if not index or not index.chunks:
         history.append({"role": "assistant", "content": "Ajoutez d'abord un document à gauche, puis posez votre question."})
-        yield history, "", gr.update()
-        return
-    if not FULL and index.asked >= DEMO["questions"]:
-        history.append({"role": "assistant", "content": f"La démo est limitée à {DEMO['questions']} questions. Pour la version complète, écrivez-nous sur WhatsApp : +213 660 90 51 35."})
         yield history, "", gr.update()
         return
     index.asked += 1
@@ -373,21 +362,14 @@ with gr.Blocks(title="Chat avec vos documents — AwiiDev") as demo:
     gr.HTML(
         elem_classes="aw-html",
         value=kit.hero(
-            "Outil IA",
+            "Outil IA gratuit",
             "Posez vos questions à vos documents.",
             "Règlement intérieur, contrats, catalogues, procédures : l'outil trouve la réponse dans vos fichiers "
             "et cite la page d'où elle vient. En français ou en arabe.",
             "اسأل مستنداتك: النظام الداخلي، العقود، الكتالوجات والإجراءات. الأداة تجد الجواب وتذكر الصفحة.",
-            pill="full" if FULL else "pro",
+            pill="free",
         ),
     )
-    if not FULL:
-        gr.HTML(
-            kit.pro_notice(
-                f"Cette démo accepte {DEMO['docs']} documents, {DEMO['pages']} pages et {DEMO['questions']} questions."
-            ),
-            elem_classes="aw-html",
-        )
     with gr.Row(equal_height=False):
         with gr.Column(scale=2, min_width=280, elem_classes="aw-desk"):
             gr.HTML(kit.desk_title("Le dossier", "PDF, Word ou texte — en français ou en arabe."), elem_classes="aw-html")
@@ -410,6 +392,7 @@ with gr.Blocks(title="Chat avec vos documents — AwiiDev") as demo:
                 send = gr.Button(i18n("send"), variant="primary", scale=1, min_width=110)
             clear = gr.Button(i18n("clear"), size="sm", variant="secondary")
 
+    gr.HTML(kit.free_notice(SOURCE_URL), elem_classes="aw-html")
     gr.HTML(
         elem_classes="aw-html",
         value=kit.footer(

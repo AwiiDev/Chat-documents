@@ -53,6 +53,16 @@ SKINS = {
         primary="#1E6B41", primary_hover="#175534", primary_text="#FFFFFF",
         radius="2px", button_radius="2px",
     ),
+    # Onde : blanc froid, encre marine, orange signal (studio d'enregistrement).
+    "onde": dict(
+        fonts="family=Schibsted+Grotesk:wght@400..800&family=IBM+Plex+Sans+Arabic:wght@400;600",
+        font="Schibsted Grotesk", font_ar="IBM Plex Sans Arabic",
+        bg="#F3F4F6", surface="#FFFFFF", surface2="#E9ECF1", line="#D6DBE3",
+        text="#0E1530", muted="#5A6378", input="#FFFFFF",
+        accent="#E8541E", accent_ink="#FFFFFF", accent_soft="#FCE3D8",
+        primary="#0E1530", primary_hover="#060B1C", primary_text="#FFFFFF",
+        radius="12px", button_radius="12px",
+    ),
     # Lecture : papier crème, titres à empattements, accent brique.
     "lecture": dict(
         fonts="family=Newsreader:opsz,wght@6..72,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700"
@@ -63,6 +73,16 @@ SKINS = {
         accent="#9C3B22", accent_ink="#FFFFFF", accent_soft="#F1DDD3",
         primary="#211B16", primary_hover="#000000", primary_text="#FAF6EF",
         radius="10px", button_radius="8px",
+    ),
+    # Atelier : bureau couleur pierre, feuilles blanches, surligneur cobalt (numérisation).
+    "atelier": dict(
+        fonts="family=Instrument+Sans:wdth,wght@75..100,400..700&family=Noto+Kufi+Arabic:wght@400..700",
+        font="Instrument Sans", font_ar="Noto Kufi Arabic",
+        bg="#DEDAD1", surface="#FFFFFF", surface2="#F1EFEA", line="#CBC6BA",
+        text="#1B1A17", muted="#5F5B53", input="#FFFFFF",
+        accent="#2846C8", accent_ink="#FFFFFF", accent_soft="#E2E7FA",
+        primary="#2846C8", primary_hover="#1D37A6", primary_text="#FFFFFF",
+        radius="6px", button_radius="6px",
     ),
 }
 
@@ -251,6 +271,43 @@ gradio-app { background-image: linear-gradient(var(--aw-grid) 1px, transparent 1
 table { font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) { .aw-hero { grid-template-columns: 1fr; } .aw-hero > p:last-child { grid-column: 1; grid-row: auto; margin-top: 14px !important; } }
 """,
+    "onde": """
+.aw-head { border-bottom: 1px solid var(--aw-line); }
+.aw-hero { padding: 48px 0 30px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 48px; align-items: center; }
+.aw-hero > * { grid-column: 1; }
+.aw-hero::after { content: ""; grid-column: 2; grid-row: 1 / span 5; height: 150px; align-self: center;
+  background: var(--aw-wave) center / 100% 100% no-repeat; }
+.aw-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--aw-accent) !important; margin: 0 0 14px !important; }
+.aw-kicker i { width: 10px; height: 10px; border-radius: 50%; background: var(--aw-accent); display: inline-block; }
+.aw-hero h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 780; max-width: 15ch; }
+.aw-hero p { font-size: 18px; line-height: 1.55; max-width: 54ch; color: var(--aw-muted); margin-top: 16px !important; }
+.aw-hero .aw-ar { margin-top: 6px !important; font-size: 17px; }
+.aw-pill { border-radius: 8px; color: var(--aw-text); border-color: var(--aw-line); background: var(--aw-surface); }
+.aw-pill--pro { color: var(--aw-accent); border-color: var(--aw-accent); }
+.aw-notice { border-radius: 12px; border: 1px solid var(--aw-line); border-inline-start: 3px solid var(--aw-accent); }
+.aw-deck { background: var(--aw-text) !important; border-radius: 18px !important; padding: 18px !important; gap: 12px !important; }
+.aw-deck, .aw-deck label, .aw-deck span, .aw-deck .block-title, .aw-deck p { color: #E8EBF2 !important; }
+.aw-deck > div, .aw-deck .block, .aw-deck fieldset { background: #182141 !important; border-color: #26305A !important; }
+.aw-deck input[type=radio] { accent-color: var(--aw-accent); }
+.aw-deck fieldset label, .aw-deck .wrap > label { background: #202B55 !important; border: 1px solid #2E3966 !important; color: #E8EBF2 !important; }
+.aw-deck fieldset label *, .aw-deck .wrap > label * { color: #E8EBF2 !important; }
+.aw-deck label.selected, .aw-deck label:has(input:checked) { background: #3A2230 !important; border-color: var(--aw-accent) !important; }
+.aw-deck button.primary { background: var(--aw-accent) !important; border-color: var(--aw-accent) !important; color: #fff !important; }
+.aw-deck button.primary:hover { background: #CF4413 !important; }
+.aw-wavecard { background: var(--aw-surface); border: 1px solid var(--aw-line); border-radius: 16px; padding: 18px 20px; }
+.aw-wavecard svg { display: block; width: 100%; height: 84px; }
+.aw-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 14px; color: var(--aw-muted); }
+.aw-stats b { color: var(--aw-text); font-variant-numeric: proportional-nums; font-feature-settings: "tnum" 0; }
+.aw-segs { margin-top: 14px; max-height: 520px; overflow-y: auto; border-top: 1px solid var(--aw-line); }
+.aw-seg { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--aw-line); }
+.aw-seg time { font-variant-numeric: proportional-nums; font-feature-settings: "tnum" 0; font-size: 13px; font-weight: 700; color: var(--aw-accent); padding-top: 3px; }
+.aw-seg p { margin: 0; font-size: 17px; line-height: 1.6; unicode-bidi: plaintext; text-align: start; }
+.aw-empty2 { padding: 40px 10px; text-align: center; color: var(--aw-muted); }
+.aw-empty2 b { display: block; color: var(--aw-text); font-size: 20px; margin-bottom: 6px; }
+@media (max-width: 720px) { .aw-hero { grid-template-columns: 1fr; } .aw-hero::after { display: none; }
+  .aw-seg { grid-template-columns: 1fr; gap: 2px; } }
+""",
     "lecture": """
 .aw-head { border-bottom: 1px solid var(--aw-line); }
 .aw-hero { padding: 56px 0 34px; max-width: 760px; }
@@ -291,6 +348,50 @@ table { font-variant-numeric: tabular-nums; }
 .aw-empty p { font-size: 16px; line-height: 1.6; margin: 0 0 6px; }
 @media (max-width: 720px) { .aw-chat { height: 420px !important; } .aw-empty h3 { font-size: 23px; } }
 """,
+    "atelier": """
+.aw-head { border-bottom: 1px solid var(--aw-line); }
+.aw-hero { padding: 46px 0 32px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 56px; align-items: center; }
+.aw-hero > * { grid-column: 1; }
+.aw-hero::after { content: ""; grid-column: 2; grid-row: 1 / span 5; height: 230px; align-self: center;
+  background: var(--aw-sheet) center / contain no-repeat; }
+.aw-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 650; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--aw-accent) !important; margin: 0 0 14px !important; }
+.aw-kicker i { width: 22px; height: 10px; background: var(--aw-accent); opacity: .85; display: inline-block; }
+.aw-hero h1 { font-size: clamp(38px, 5vw, 66px); line-height: 1; letter-spacing: -0.035em; font-weight: 650; font-stretch: 88%; max-width: 14ch; }
+.aw-hero p { font-size: 18px; line-height: 1.55; max-width: 54ch; color: var(--aw-muted); margin-top: 16px !important; }
+.aw-hero .aw-ar { margin-top: 6px !important; font-size: 16px; line-height: 1.8; }
+.aw-pill { border-radius: 4px; color: var(--aw-accent); border-color: var(--aw-accent); background: var(--aw-surface); }
+.aw-notice { border-radius: 6px; border: 1px solid var(--aw-line); border-inline-start: 3px solid var(--aw-accent); }
+.aw-tray { background: var(--aw-surface2) !important; border: 1px solid var(--aw-line) !important; border-radius: 10px !important;
+  padding: 16px !important; gap: 12px !important; position: sticky; top: 16px; align-self: flex-start; }
+@media (max-width: 720px) { .aw-tray { position: static; } }
+.aw-tray .aw-tray-t { font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--aw-muted); }
+.aw-board { display: grid; gap: 14px; }
+.aw-sheet { position: relative; background: #fff; box-shadow: 0 1px 0 rgba(27,26,23,.08), 0 18px 40px -22px rgba(27,26,23,.45);
+  line-height: 0; }
+.aw-sheet img { width: 100%; height: auto; display: block; }
+.aw-sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aw-sheet .ok { fill: rgba(40,70,200,.16); stroke: none; }
+.aw-sheet .low { fill: rgba(222,140,20,.28); stroke: #C77700; stroke-width: 2; }
+.aw-meter { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--aw-muted); padding: 2px 2px 0; }
+.aw-meter b { color: var(--aw-text); font-weight: 650; }
+.aw-meter .aw-live { color: var(--aw-accent); font-weight: 650; }
+.aw-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--aw-muted); }
+.aw-legend span { white-space: nowrap; }
+.aw-legend i { display: inline-block; width: 18px; height: 10px; margin-inline-end: 6px; vertical-align: -1px; }
+.aw-legend .ok { background: rgba(40,70,200,.30); } .aw-legend .low { background: rgba(222,140,20,.45); border: 1px solid #C77700; }
+.aw-check { background: var(--aw-surface); border: 1px solid var(--aw-line); border-inline-start: 3px solid #C77700; border-radius: 6px; padding: 12px 16px; }
+.aw-check b { display: block; font-size: 14px; margin-bottom: 6px; }
+.aw-check p { margin: 4px 0; font-size: 15px; unicode-bidi: plaintext; text-align: start; }
+.aw-check p span { color: var(--aw-muted); font-size: 13px; margin-inline-end: 8px; }
+.aw-out [data-testid="block-info"] { display: block; padding-right: 56px; }
+.aw-out textarea { font-size: 17px !important; line-height: 1.75 !important; unicode-bidi: plaintext; text-align: start; }
+.aw-empty3 { border: 1.5px dashed var(--aw-line); border-radius: 10px; padding: 56px 20px; text-align: center; color: var(--aw-muted);
+  background: rgba(255,255,255,.35); }
+.aw-empty3 b { display: block; color: var(--aw-text); font-size: 21px; margin-bottom: 6px; font-weight: 650; }
+@media (max-width: 720px) { .aw-hero { grid-template-columns: 1fr; } .aw-hero::after { display: none; }
+  .aw-legend span:last-child { display: none; } .aw-meter { gap: 4px 16px; } }
+""",
 }
 
 
@@ -304,8 +405,39 @@ def css(skin: str) -> str:
         f"--aw-grid:{grid};--aw-font-ar:'{s['font_ar']}';--aw-serif:'{s.get('serif', s['font'])}';"
         "}\n"
     )
+    if skin == "onde":
+        root += ":root, .dark { --aw-wave: url(\"data:image/svg+xml;utf8," + _wave_svg(s["text"], s["accent"]).replace("#", "%23") + "\"); }\n"
+    if skin == "atelier":
+        root += ":root, .dark { --aw-sheet: url(\"data:image/svg+xml;utf8," + _sheet_svg(s["accent"]).replace("#", "%23") + "\"); }\n"
     scheme = "dark" if skin == "studio" else "light"
     return root + BASE_CSS.replace("VAR_SCHEME", scheme) + SKIN_CSS[skin]
+
+
+def _wave_svg(ink: str, accent: str, bars: int = 64) -> str:
+    """Barres de forme d'onde décoratives (déterministes), la première moitié en accent."""
+    import math
+    out = []
+    for i in range(bars):
+        h = 18 + 70 * abs(math.sin(i * 0.47) * math.cos(i * 0.13 + 1.1)) + 12 * abs(math.sin(i * 1.9))
+        x = i * 10
+        color = accent if i < bars * 0.46 else ink
+        out.append(f"<rect x='{x}' y='{(100 - h) / 2:.1f}' width='5' height='{h:.1f}' rx='2.5' fill='{color}' fill-opacity='{1 if i < bars * 0.46 else 0.18}'/>")
+    return f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {bars * 10} 100' preserveAspectRatio='none'>{''.join(out)}</svg>"
+
+
+def _sheet_svg(accent: str) -> str:
+    """Deux feuilles posées sur le bureau ; une ligne surlignée sur celle du dessus."""
+    lines = [(34, 150), (34, 176), (34, 128), (34, 168), (34, 92), (34, 172), (34, 160), (34, 110)]
+    rows = "".join(f"<rect x='{x}' y='{52 + i * 18}' width='{w}' height='6' rx='1' fill='#1B1A17' fill-opacity='.22'/>"
+                   for i, (x, w) in enumerate(lines))
+    return (
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 230'>"
+        "<g transform='rotate(-5 120 120)'><rect x='70' y='18' width='220' height='200' fill='#F4F2EE' stroke='#CBC6BA'/></g>"
+        "<g transform='rotate(2.5 160 120)'><rect x='40' y='12' width='240' height='206' fill='#FFFFFF' stroke='#CBC6BA'/>"
+        f"<g transform='translate(40 0)'>{rows}"
+        f"<rect x='28' y='{52 + 3 * 18 - 5}' width='180' height='16' fill='{accent}' fill-opacity='.20'/>"
+        f"<rect x='28' y='{52 + 3 * 18 - 5}' width='3' height='16' fill='{accent}'/></g></g></svg>"
+    )
 
 
 # ------------------------------------------------------------------ blocs HTML

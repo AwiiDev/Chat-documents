@@ -1,19 +1,19 @@
-# Licence — Chat avec vos documents
+# Licence AwiiDev — Chat avec vos documents
 
-© 2026 AwiiDev — 3, rue du Djurdjura, Ben Aknoun, Alger, Algérie. Tous droits réservés.
+© 2026 AwiiDev. Cette licence couvre la couche AwiiDev : le code écrit par AwiiDev, l'interface, le thème, les textes et le fichier `awiidev_kit.py`.
 
-Ce logiciel est un produit commercial d'AwiiDev. Le code source n'est pas public.
+1. **Usage libre et gratuit.** Vous pouvez utiliser l'outil pour vos documents, à titre personnel ou professionnel.
+2. **Revente interdite.** Il est interdit de vendre l'outil, de le louer, ou de le proposer payant, y compris sous un autre nom ou un autre logo.
+3. **Pas de rebrand.** Il est interdit de retirer ou de remplacer le nom AwiiDev et les mentions « gratuit / non revendable ».
 
-1. **Utilisation.** Seul un client ayant acheté une licence auprès d'AwiiDev peut installer et
-   utiliser ce logiciel, dans les conditions de son devis (nombre de postes ou de serveurs, durée).
-2. **Interdictions.** Sans accord écrit d'AwiiDev, il est interdit de copier, revendre, louer,
-   redistribuer ou publier ce logiciel ou son code, ou de le proposer sous un autre nom.
-3. **Composants open source.** Le logiciel utilise des projets open source dont les licences
-   (MIT, BSD-3, Apache 2.0) sont jointes dans le dossier `LICENSES`. Ces licences s'appliquent à
-   ces composants et restent valables ; la présente licence couvre le code écrit par AwiiDev.
-4. **Modèle d'IA.** Le modèle de langage appelé par l'outil (API ou serveur local) n'est pas fourni
-   avec le logiciel et reste soumis à sa propre licence et aux conditions de son fournisseur.
-5. **Garantie.** Le logiciel est livré tel quel. Les réponses s'appuient sur les documents fournis
-   par l'utilisateur et doivent être vérifiées dans la source citée avant toute décision.
+Les projets open source sur lesquels l'outil est construit gardent leur propre licence. Voir le dossier [LICENSES](LICENSES/README.md) :
 
-Contact : [awiidev.site](https://awiidev.site) · WhatsApp +213 660 90 51 35
+- pdfplumber et pdfminer.six : MIT ;
+- HTTPX et pypdfium2 : BSD 3-Clause ;
+- Gradio : Apache 2.0.
+
+Cette licence ne restreint pas ces parties.
+
+**Modèle d'IA.** Le modèle de langage appelé par l'outil (API ou serveur local) n'est pas fourni avec l'outil. Il reste soumis à sa propre licence et aux conditions de son fournisseur. Les réponses s'appuient sur vos documents : vérifiez-les dans la source citée avant toute décision.
+
+L'outil est fourni tel quel, sans garantie.

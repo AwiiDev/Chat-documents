@@ -1,10 +1,21 @@
+---
+title: Chat avec vos documents — AwiiDev
+emoji: 💬
+colorFrom: red
+colorTo: gray
+sdk: gradio
+sdk_version: 6.34.0
+app_file: app.py
+pinned: false
+license: other
+short_description: Posez vos questions à vos PDF et Word. Gratuit.
+---
+
 # Chat avec vos documents — AwiiDev
 
 Posez vos questions à vos PDF, fichiers Word et textes, en français ou en arabe.
 L'outil trouve les passages qui répondent, puis un modèle d'IA rédige une réponse courte
 **uniquement à partir des documents**, avec le fichier et la page cités.
-
-> Produit commercial, code privé. Voir [LICENSE.md](LICENSE.md).
 
 ![Conversation](screenshots/01-chat.webp)
 
@@ -34,13 +45,11 @@ python app.py                   # puis ouvrir http://127.0.0.1:7860
 | `AWIIDEV_LLM_KEY` (ou `GROQ_API_KEY`) | clé de l'API du modèle | aucune → mode recherche |
 | `AWIIDEV_LLM_BASE` | adresse d'une API compatible OpenAI | `https://api.groq.com/openai/v1` |
 | `AWIIDEV_LLM_MODEL` | nom du modèle | `openai/gpt-oss-120b` (Apache 2.0) |
-| `AWIIDEV_EDITION` | `complete` = sans les limites de la démo | démo : 2 documents, 40 pages, 10 questions |
 
 Exemple (PowerShell) :
 
 ```powershell
 $env:AWIIDEV_LLM_KEY = "votre-clé"
-$env:AWIIDEV_EDITION = "complete"
 python app.py
 ```
 
@@ -57,9 +66,16 @@ Ne jamais écrire la clé dans le code ni dans un fichier envoyé sur GitHub.
 
 Les captures montrent le mode recherche (sans IA) sur des documents fictifs.
 
+## Outil 100 % gratuit — non revendable
+
+Vous pouvez l'utiliser librement, à titre personnel ou professionnel.
+Il est interdit de le revendre, ou de le proposer payant sous un autre nom. Voir [LICENSE.md](LICENSE.md).
+
 ## Licences
 
 Composants open source : pdfplumber, pdfminer.six (MIT), pypdfium2 (BSD-3 / Apache 2.0),
 HTTPX (BSD-3), Gradio (Apache 2.0). Textes complets dans [LICENSES](LICENSES/).
 
-AwiiDev — [awiidev.site](https://awiidev.site) · [Facebook](https://facebook.com/awiidev) · WhatsApp +213 660 90 51 35
+## Contact
+
+[awiidev.site](https://awiidev.site) · [Facebook](https://facebook.com/awiidev) · [GitHub](https://github.com/AwiiDev) · WhatsApp +213 660 90 51 35
