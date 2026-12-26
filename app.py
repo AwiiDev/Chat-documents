@@ -35,7 +35,7 @@ import pdfplumber  # noqa: E402
 
 import awiidev_kit as kit  # noqa: E402
 
-SOURCE_URL = "https://github.com/AwiiDev/awiidev-chat-documents"
+SOURCE_URL = "https://github.com/AwiiDev/Chat-documents"
 LLM_KEY = os.environ.get("AWIIDEV_LLM_KEY") or os.environ.get("GROQ_API_KEY", "")
 LLM_BASE = os.environ.get("AWIIDEV_LLM_BASE", "https://api.groq.com/openai/v1").rstrip("/")
 LLM_MODEL = os.environ.get("AWIIDEV_LLM_MODEL", "openai/gpt-oss-120b")
