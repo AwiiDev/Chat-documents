@@ -1,5 +1,5 @@
 ---
-title: Chat avec vos documents — AwiiDev
+title: Chat with Documents — AwiiDev
 emoji: 💬
 colorFrom: red
 colorTo: gray
@@ -8,73 +8,73 @@ sdk_version: 6.34.0
 app_file: app.py
 pinned: false
 license: other
-short_description: Posez vos questions à vos PDF et Word. Gratuit.
+short_description: Ask questions to your PDF and Word files. Free.
 ---
 
-# Chat avec vos documents — AwiiDev
+# Chat with Documents — AwiiDev
 
-Posez vos questions à vos PDF, fichiers Word et textes, en français ou en arabe.
-L'outil trouve les passages qui répondent, puis un modèle d'IA rédige une réponse courte
-**uniquement à partir des documents**, avec le fichier et la page cités.
+Ask questions to your PDFs, Word files and text files, in French or Arabic.
+The tool finds the passages that answer, then an AI model writes a short answer
+**based only on your documents**, citing the file and the page.
 
 ![Conversation](screenshots/01-chat.webp)
 
-## Ce que fait l'outil
+## What it does
 
-- Lit les **PDF** (texte), les **Word .docx** et les fichiers **.txt / .md**.
-- Découpe les documents **article par article** (« 1. », « Article », « المادة »…), puis classe
-  les passages avec une recherche **BM25** adaptée au français et à l'arabe.
-- Remet dans le bon sens le texte des **PDF arabes** extrait à l'envers.
-- Envoie les 4 meilleurs passages au modèle, qui répond dans la langue de la question et cite `[1]`, `[2]`…
-- **Sans IA branchée**, il affiche directement les passages les plus proches (mode recherche).
-- Si le service IA ne répond pas, il affiche aussi les passages trouvés.
+- Reads **PDF** (text), **Word .docx** and **.txt / .md** files.
+- Splits documents **article by article** ("1.", "Article", "المادة"…), then ranks
+  the passages with a **BM25** search tuned for French and Arabic.
+- Puts back in the right order the text of **Arabic PDFs** that is extracted reversed.
+- Sends the 4 best passages to the model, which answers in the language of the question and cites `[1]`, `[2]`…
+- **With no AI connected**, it shows the closest passages directly (search mode).
+- If the AI service does not respond, it also shows the passages it found.
 
 ## Installation
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # Windows  (Linux/macOS : source .venv/bin/activate)
+.venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
-python app.py                   # puis ouvrir http://127.0.0.1:7860
+python app.py                   # then open http://127.0.0.1:7860
 ```
 
-## Réglages (variables d'environnement)
+## Settings (environment variables)
 
-| Variable | Rôle | Par défaut |
+| Variable | Purpose | Default |
 |---|---|---|
-| `AWIIDEV_LLM_KEY` (ou `GROQ_API_KEY`) | clé de l'API du modèle | aucune → mode recherche |
-| `AWIIDEV_LLM_BASE` | adresse d'une API compatible OpenAI | `https://api.groq.com/openai/v1` |
-| `AWIIDEV_LLM_MODEL` | nom du modèle | `openai/gpt-oss-120b` (Apache 2.0) |
+| `AWIIDEV_LLM_KEY` (or `GROQ_API_KEY`) | API key for the model | none → search mode |
+| `AWIIDEV_LLM_BASE` | URL of an OpenAI-compatible API | `https://api.groq.com/openai/v1` |
+| `AWIIDEV_LLM_MODEL` | model name | `openai/gpt-oss-120b` (Apache 2.0) |
 
-Exemple (PowerShell) :
+Example (PowerShell):
 
 ```powershell
-$env:AWIIDEV_LLM_KEY = "votre-clé"
+$env:AWIIDEV_LLM_KEY = "your-key"
 python app.py
 ```
 
-Un serveur local compatible OpenAI peut aussi être utilisé : il suffit de mettre son adresse dans
-`AWIIDEV_LLM_BASE` (une adresse `127.0.0.1` ou `localhost` ne demande pas de clé).
+A local OpenAI-compatible server works too: put its address in `AWIIDEV_LLM_BASE`
+(a `127.0.0.1` or `localhost` address needs no key).
 
-Ne jamais écrire la clé dans le code ni dans un fichier envoyé sur GitHub.
+Never write the key in the code or in a file pushed to GitHub.
 
-## Captures
+## Screenshots
 
-| Accueil | Mobile (arabe) |
+| Home | Mobile (Arabic) |
 |---|---|
-| ![Accueil](screenshots/03-accueil.webp) | ![Mobile](screenshots/04-mobile.webp) |
+| ![Home](screenshots/03-accueil.webp) | ![Mobile](screenshots/04-mobile.webp) |
 
-Les captures montrent le mode recherche (sans IA) sur des documents fictifs.
+The screenshots show search mode (no AI) on fictitious documents. The interface is in French and Arabic, following your browser language.
 
-## Outil 100 % gratuit — non revendable
+## 100% free, not for resale
 
-Vous pouvez l'utiliser librement, à titre personnel ou professionnel.
-Il est interdit de le revendre, ou de le proposer payant sous un autre nom. Voir [LICENSE.md](LICENSE.md).
+You can use it freely, for personal or professional purposes.
+You may not resell it, or offer it as a paid product under another name. See [LICENSE.md](LICENSE.md).
 
 ## Licences
 
-Composants open source : pdfplumber, pdfminer.six (MIT), pypdfium2 (BSD-3 / Apache 2.0),
-HTTPX (BSD-3), Gradio (Apache 2.0). Textes complets dans [LICENSES](LICENSES/).
+Open-source components: pdfplumber, pdfminer.six (MIT), pypdfium2 (BSD-3 / Apache 2.0),
+HTTPX (BSD-3), Gradio (Apache 2.0). Full texts in [LICENSES](LICENSES/).
 
 ## Contact
 

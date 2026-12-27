@@ -1,19 +1,19 @@
-# Licence AwiiDev — Chat avec vos documents
+# AwiiDev Licence — Chat with Documents
 
-© 2026 AwiiDev. Cette licence couvre la couche AwiiDev : le code écrit par AwiiDev, l'interface, le thème, les textes et le fichier `awiidev_kit.py`.
+© 2026 AwiiDev. This licence covers the AwiiDev layer: the code written by AwiiDev, the interface, the theme, the texts and the `awiidev_kit.py` file.
 
-1. **Usage libre et gratuit.** Vous pouvez utiliser l'outil pour vos documents, à titre personnel ou professionnel.
-2. **Revente interdite.** Il est interdit de vendre l'outil, de le louer, ou de le proposer payant, y compris sous un autre nom ou un autre logo.
-3. **Pas de rebrand.** Il est interdit de retirer ou de remplacer le nom AwiiDev et les mentions « gratuit / non revendable ».
+1. **Free to use.** You may use the tool for your documents, for personal or professional purposes.
+2. **No resale.** You may not sell, rent or offer the tool as a paid product, including under another name or logo.
+3. **No rebranding.** You may not remove or replace the AwiiDev name or the "free / not for resale" notices.
 
-Les projets open source sur lesquels l'outil est construit gardent leur propre licence. Voir le dossier [LICENSES](LICENSES/README.md) :
+The open-source projects the tool is built on keep their own licences. See the [LICENSES](LICENSES/README.md) folder:
 
-- pdfplumber et pdfminer.six : MIT ;
-- HTTPX et pypdfium2 : BSD 3-Clause ;
-- Gradio : Apache 2.0.
+- pdfplumber and pdfminer.six: MIT;
+- HTTPX and pypdfium2: BSD 3-Clause;
+- Gradio: Apache 2.0.
 
-Cette licence ne restreint pas ces parties.
+This licence does not restrict those parts.
 
-**Modèle d'IA.** Le modèle de langage appelé par l'outil (API ou serveur local) n'est pas fourni avec l'outil. Il reste soumis à sa propre licence et aux conditions de son fournisseur. Les réponses s'appuient sur vos documents : vérifiez-les dans la source citée avant toute décision.
+**AI model.** The language model the tool calls (API or local server) is not shipped with the tool. It remains subject to its own licence and to its provider's terms. Answers are based on your documents: check them against the cited source before making any decision.
 
-L'outil est fourni tel quel, sans garantie.
+The tool is provided as is, without warranty.
